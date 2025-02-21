@@ -1,0 +1,25 @@
+[project]
+name = "physical"
+version = "0.1.0"
+description = "Objects with data and metric attributes"
+readme = "README.md"
+authors = [
+    { name = "Matthew Young", email = "myoung.space.science@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "metric",
+    "oprattr>=0.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+metric = { git = "https://github.com/myoung-space-science/metric.git" }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+]
