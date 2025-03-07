@@ -9,7 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "metric",
-    "oprattr>=0.1.0",
+    "oprattr>=0.2.0",
 ]
 
 [build-system]
@@ -21,5 +21,6 @@ metric = { git = "https://github.com/myoung-space-science/metric.git" }
 
 [dependency-groups]
 dev = [
+    "ipython>=8.32.0",
     "pytest>=8.3.4",
 ]
