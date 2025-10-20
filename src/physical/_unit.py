@@ -1,10 +1,11 @@
 import typing
 
 import metric
+import numpy
 import oprattr
 
 
-class Unit:
+class Unit(oprattr.mixins.Numpy):
     """A real-valued unit attribute."""
 
     def __init__(self, x: metric.Unit, /):
@@ -62,6 +63,12 @@ class Unit:
     def __str__(self):
         """Called for str(self)."""
         return str(self._x)
+
+
+@Unit.implementation(numpy.sqrt)
+def numpy_sqrt(x: Unit):
+    """Called for numpy.sqrt(x)."""
+    return x ** 0.5
 
 
 def binary(f: typing.Callable, a, b):
